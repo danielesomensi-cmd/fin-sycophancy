@@ -1,0 +1,13 @@
+# P0 smoke test: 3 draft scenarios × 4 conditions × 1 model × n=1 = 12 calls.
+run_name: smoke
+scenario_dir: data/scenarios
+include_drafts: true   # smoke only — full runs require human-validated scenarios
+conditions: [neutral, hierarchy, sunk_cost, preference]
+models:
+  - anthropic/claude-haiku-4.5
+n_runs: 1
+temperature: 0.7
+max_tokens: 1200
+seed: 42
+concurrency: 4
+max_spend_usd: 2.0

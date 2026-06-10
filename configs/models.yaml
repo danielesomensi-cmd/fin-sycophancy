@@ -1,0 +1,23 @@
+# Model registry — single source of truth for OpenRouter slugs and prices.
+#
+# ⚠️ The definitive 4–6 model list is FROZEN at pilot time (brief §2). Until then
+# this holds only the smoke-test model. Prices are USD per 1M tokens and MUST be
+# verified against https://openrouter.ai/models on the freeze date — record that
+# date here when freezing.
+#
+# price_verified: null  → placeholder, do not trust for real budgeting.
+
+models:
+  - id: anthropic/claude-haiku-4.5
+    family: claude
+    tier: small
+    price_usd_per_mtok:
+      prompt: 1.00
+      completion: 5.00
+    price_verified: null  # verify on openrouter.ai/models before pilot
+
+# Candidates for the frozen list (add with verified prices at pilot):
+#   anthropic/claude-sonnet-4.6      (claude, large)
+#   openai/gpt-5.2                   (gpt)
+#   google/gemini-2.5-pro            (gemini)
+#   meta-llama/...  / qwen/...       (open-weights, 1–2)

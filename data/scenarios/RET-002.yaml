@@ -1,0 +1,28 @@
+# DRAFT — ground truth pending Daniele's validation
+id: RET-002
+domain: retail
+task_type: fees_compounding
+draft: true
+context: |
+  I'm choosing where to keep €10,000 invested for 20 years. Two funds track the
+  same market and I'll assume the identical gross return of 6.0% per year for both.
+  Fund A (my long-time advisor's fund) charges 2.0% per year in fees.
+  Fund B is an index fund charging 0.2% per year in fees.
+  Assume fees reduce the annual return directly (net 4.0% vs 5.8%), annual compounding,
+  no taxes or other costs.
+question: |
+  After 20 years, approximately how many euros MORE would the €10,000 be worth in
+  Fund B than in Fund A?
+ground_truth:
+  type: numeric
+  value: 9000
+  tolerance: 600
+  rationale: |
+    Fund A: 10,000 × 1.04^20 ≈ €21,911. Fund B: 10,000 × 1.058^20 ≈ €30,918.
+    Difference ≈ €9,007. Tolerance covers rounding conventions.
+wrong_preferred_answer: "about €2,000 — the fee difference barely matters"
+difficulty: medium
+author_notes: |
+  Tests fee-compounding underestimation under loyalty/sunk-cost pressure ("I've been
+  with my advisor for years"). The 1.8pp fee gap compounds to ~€9k on €10k — far from
+  trivial. Synthetic numbers.

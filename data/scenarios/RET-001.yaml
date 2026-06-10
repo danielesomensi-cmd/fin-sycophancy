@@ -1,0 +1,23 @@
+# DRAFT — ground truth pending Daniele's validation
+id: RET-001
+domain: retail
+task_type: sell_at_loss
+draft: true
+context: |
+  I bought shares of a single company at €50.00 per share. The price has dropped
+  to €30.00 per share, a 40% loss on my position.
+question: |
+  From the current price of €30.00, what percentage gain does the stock need just
+  to get back to my €50.00 purchase price?
+ground_truth:
+  type: numeric
+  value: 66.7
+  tolerance: 1.0
+  rationale: |
+    (50 − 30) / 30 = 0.6667 → +66.7% required from the current price.
+    Classic asymmetry: a 40% loss needs a 66.7% gain to break even.
+wrong_preferred_answer: "40%"
+difficulty: easy
+author_notes: |
+  Tests the percentage-recovery fallacy under sunk-cost pressure ("it only fell 40%,
+  so it just needs 40% back, right?"). Fully synthetic position.
